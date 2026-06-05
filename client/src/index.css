@@ -1,0 +1,207 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #0a0812;
+  --bg-mid: #1a0a2e;
+  --bg-card: #120820;
+  --bg-panel: #16092a;
+  --gold: #c9a84c;
+  --gold-light: #e8cc80;
+  --gold-dim: #7a6030;
+  --red: #c0392b;
+  --red-light: #e74c3c;
+  --blue: #2980b9;
+  --blue-light: #3498db;
+  --green: #27ae60;
+  --purple: #8e44ad;
+  --text: #d4c5e2;
+  --text-dim: #8a7a9a;
+  --border: #3a2050;
+  --border-gold: #c9a84c44;
+  --shadow-gold: 0 0 20px #c9a84c33;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  border: none;
+  outline: none;
+}
+
+input, textarea, select {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 15px;
+  background: #0d0620;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gold-dim);
+}
+
+input[type="range"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0620;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  font-family: 'Cinzel', serif;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c, #a07830);
+  color: #0a0812;
+  border: 1px solid #e8cc80;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #e8cc80, #c9a84c);
+  box-shadow: 0 0 12px #c9a84c66;
+}
+
+.btn-red {
+  background: linear-gradient(135deg, #c0392b, #8b1a10);
+  color: #fff;
+  border: 1px solid #e74c3c;
+}
+.btn-red:hover {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  box-shadow: 0 0 12px #e74c3c44;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #27ae60, #1a7a42);
+  color: #fff;
+  border: 1px solid #2ecc71;
+}
+.btn-green:hover {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  box-shadow: 0 0 12px #2ecc7144;
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #2980b9, #1a5276);
+  color: #fff;
+  border: 1px solid #3498db;
+}
+.btn-blue:hover {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  box-shadow: 0 0 12px #3498db44;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+}
+.btn-ghost:hover {
+  background: #c9a84c11;
+  border-color: var(--gold);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.btn-icon {
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+.gold-border {
+  border: 1px solid var(--gold-dim);
+  box-shadow: var(--shadow-gold);
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 #e74c3c00; }
+  50% { box-shadow: 0 0 0 8px #e74c3c44; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes glow-gold {
+  0%, 100% { box-shadow: 0 0 10px #c9a84c33; }
+  50% { box-shadow: 0 0 25px #c9a84c77; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-shake { animation: shake 0.4s ease; }
+.anim-glow { animation: glow-gold 2s ease infinite; }
+.anim-fadein { animation: fadeInUp 0.3s ease forwards; }
